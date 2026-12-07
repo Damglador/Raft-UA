@@ -335,16 +335,4 @@
       <HintPath>RaftModLoader/binaries/System.ValueTuple.dll</HintPath>
     </Reference>
   </ItemGroup>
-  <PropertyGroup>
-    <PreBuildEvent>
-    </PreBuildEvent>
-  </PropertyGroup>
-  <PropertyGroup>
-    <PostBuildEvent>call cd $(SolutionDir)
-call build.bat &gt;NUL
-echo 🔰 =============== 🔰 MOD BUILD SCRIPT 🔰 =============== 🔰
-echo ✔️ Mod successfully built as $(SolutionDir)$(ProjectName).rmod ✔️
-echo ===========================================================
-    </PostBuildEvent>
-  </PropertyGroup>
 </Project>
