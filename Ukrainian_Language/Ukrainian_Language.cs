@@ -52,7 +52,10 @@ namespace UkrainianLanguage
             else
                 Debug.LogError(logPrefix + "Не вдалось завантажити ChineseRocksCyrillic");
             //================================================================================
-            if (!Directory.Exists(dataFolder)) 
+            UnityEngine.SceneManagement.SceneManager.sceneLoaded += (dummyScene, dummyMode) => StartUpdateAfterDelayRoutine();
+            StartUpdateAfterDelayRoutine();
+
+            if (!Directory.Exists(dataFolder))
             {
                 Debug.LogWarning(logPrefix + "Data folder cant be found");
                 Directory.CreateDirectory(dataFolder);
@@ -95,9 +98,10 @@ namespace UkrainianLanguage
         //=======================================================================================================
         public static bool UpdateFont(Text __instance)
         {
-            if (__instance.font.name != "ChineseRocks")
+            if (__instance == null || __instance.font == null || ChineseRocksCyrillic == null)
                 return false;
-            __instance.font = ChineseRocksCyrillic;
+            if (__instance.font.name == "ChineseRocks")
+                __instance.font = ChineseRocksCyrillic;
             return true;
         }
         public void RestoreLanguage()
@@ -168,8 +172,8 @@ namespace UkrainianLanguage
     }
     //======================================= Font loader ==============================================================
     [HarmonyPatch(typeof(Text))]
-    [HarmonyPatch("text", MethodType.Setter)]
-    static class Patch_Text_Setter
+    [HarmonyPatch("font", MethodType.Setter)]
+    static class Patch_Text_Font
     {
         public static void Postfix(Text __instance) => Main.UpdateFont(__instance);
     }
@@ -198,26 +202,34 @@ namespace UkrainianLanguage
     [HarmonyPatch]
     static class Patch_TMP_Awake
     {
+        [HarmonyPatch(typeof(TextMeshProUGUI), "Awake")]
+        static void Postfix(TextMeshProUGUI __instance) => Postfix(__instance as TMP_Text);
         [HarmonyPatch(typeof(TextMeshPro), "Awake")]
         public static void Postfix(TMP_Text __instance)
         {
-            if (__instance.name.StartsWith("TextMeshPro", StringComparison.OrdinalIgnoreCase) && (__instance.font.name == "ChineseRocks SDF" || __instance.font.name == "ChineseRocks SDF UI"))
-                __instance.font = Main.ChineseRocksCyrillic_TMP;
-            else if (__instance.font.name == "RML_BaseFont" || __instance.font.name == "ChineseRocks SDF" || __instance.font.name == "ChineseRocks SDF UI" || __instance.font.name == "ServerName")
-                __instance.font = Main.ChineseRocksCyrillicUI_TMP;
-            else if (__instance.font.name == "tt_marks_rough_bold SDF")
-                __instance.font = Main.TTMakrsRoughCyrillic_TMP;
-            else if (__instance.font.name == "LiberationSans SDF")
-                __instance.font = Main.LiberationSansBoldCyrillic_TMP;
-            else if (__instance.font.name == "Ubuntu-Bold SDF")
-                __instance.font = Main.UbuntuBoldCyrillic_TMP;
+            if (__instance == null || __instance.font == null) return;
+            string fontName = __instance.font.name;
+            TMP_FontAsset replacement = null;
+
+            if (__instance.name.StartsWith("TextMeshPro", StringComparison.OrdinalIgnoreCase) && (fontName == "ChineseRocks SDF" || fontName == "ChineseRocks SDF UI"))
+                replacement = Main.ChineseRocksCyrillic_TMP;
+            else if (fontName == "RML_BaseFont" || fontName == "ChineseRocks SDF" || fontName == "ChineseRocks SDF UI" || fontName == "ServerName")
+                replacement = Main.ChineseRocksCyrillicUI_TMP;
+            else if (fontName == "tt_marks_rough_bold SDF")
+                replacement = Main.TTMakrsRoughCyrillic_TMP;
+            else if (fontName == "LiberationSans SDF")
+                replacement = Main.LiberationSansBoldCyrillic_TMP;
+            else if (fontName == "Ubuntu-Bold SDF")
+                replacement = Main.UbuntuBoldCyrillic_TMP;
+
+            if (replacement != null)
+                __instance.font = replacement;
+
             /*string lastFont = __instance.font.name;
             __instance.font = Main.CalibriBold_TMP;
             if (lastFont != Main.CalibriBold_TMP.name && lastFont != "ChineseRocks SDF" && lastFont != "tt_marks_rough_bold")
                 Main.Logger.Log($"Changed font for {__instance.name}    old font: {lastFont}" );*/
         }
-        [HarmonyPatch(typeof(TextMeshProUGUI), "Awake")]
-        static void Postfix(TextMeshProUGUI __instance) => Postfix(__instance as TMP_Text);
     }
     [HarmonyPatch(typeof(Block), "OnFinishedPlacement")]
     class Patch_Block
