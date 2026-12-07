@@ -178,14 +178,13 @@ namespace UkrainianLanguage
         public static void Postfix(Text __instance) => Main.UpdateFont(__instance);
     }
 
-    [HarmonyPatch(typeof(LocalizationManager), "SetLanguageAndCode")]
+    [HarmonyPatch(typeof(SetLanguageDropdown), "OnValueChanged")]
     static class Patch_UpdateLanguage
     {
         public static void Postfix()
         {
             File.WriteAllText(Main.lastLanguageFile, LocalizationManager.CurrentLanguage, Encoding.UTF8);
             Debug.Log(Main.logPrefix + $"Збережено вибір мови: {LocalizationManager.CurrentLanguage}");
-            Main.Instance.StartUpdateAfterDelayRoutine();
         }
     }
     //======================================= Notebook TMPFont loader ==================================================
