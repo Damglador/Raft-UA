@@ -194,7 +194,9 @@ namespace UkrainianLanguage
     {
         static void Prefix(ref TMP_FontAsset newFont)
         {
-            if (LocalizationManager.CurrentLanguage == "Українська")
+            if (LocalizationManager.CurrentLanguage != "Українська")
+                return;
+            if (newFont.name == "tt_marks_rough_bold SDF" )
                 newFont = Main.TTMakrsRoughCyrillic_TMP;
         }
     }
