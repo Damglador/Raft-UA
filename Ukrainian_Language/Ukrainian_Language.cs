@@ -40,19 +40,13 @@ namespace UkrainianLanguage
             AssetBundleCreateRequest request = AssetBundle.LoadFromMemoryAsync(GetEmbeddedFileBytes("thefont.asset"));
             yield return request;
             asset = request.assetBundle;
-            TTMakrsRoughCyrillic_TMP = asset.LoadAsset<TMP_FontAsset>("TTMarksRough-Bold SDF");
-            ChineseRocksCyrillic_TMP = asset.LoadAsset<TMP_FontAsset>("ChineseRocks-Cyrillic SDF");
-            ChineseRocksCyrillicUI_TMP = asset.LoadAsset<TMP_FontAsset>("ChineseRocks-Cyrillic for RML SDF");
+            TTMakrsRoughCyrillic_TMP = GetTMPFont(asset, "TTMarksRough-Bold SDF");
+            ChineseRocksCyrillic_TMP = GetTMPFont(asset, "ChineseRocks-Cyrillic SDF");
+            ChineseRocksCyrillicUI_TMP = GetTMPFont(asset, "ChineseRocks-Cyrillic for RML SDF");
+            CalibriBold_TMP = GetTMPFont(asset, "Calibri-Bold SDF");
+            LiberationSansBoldCyrillic_TMP = GetTMPFont(asset, "LiberationSans-Bold Cyrillic SDF");
+            UbuntuBoldCyrillic_TMP = GetTMPFont(asset, "Ubuntu-Bold Cyrillic SDF");
             ChineseRocksCyrillic = asset.LoadAsset<Font>("ChineseRocks-Cyrillic");
-            CalibriBold_TMP = asset.LoadAsset<TMP_FontAsset>("Calibri-Bold SDF");
-            LiberationSansBoldCyrillic_TMP = asset.LoadAsset<TMP_FontAsset>("LiberationSans-Bold Cyrillic SDF");
-            UbuntuBoldCyrillic_TMP = asset.LoadAsset<TMP_FontAsset>("Ubuntu-Bold Cyrillic SDF");
-            doesThisTMPFontExist(TTMakrsRoughCyrillic_TMP);
-            doesThisTMPFontExist(ChineseRocksCyrillic_TMP);
-            doesThisTMPFontExist(ChineseRocksCyrillicUI_TMP);
-            doesThisTMPFontExist(CalibriBold_TMP);
-            doesThisTMPFontExist(LiberationSansBoldCyrillic_TMP);
-            doesThisTMPFontExist(UbuntuBoldCyrillic_TMP);
             if (ChineseRocksCyrillic != null)
                 Log("ChineseRocksCyrillic успішно завантажено");
             else
@@ -71,12 +65,14 @@ namespace UkrainianLanguage
                 Patch_TMP_Awake.Postfix(t);
             Log($"Mod loaded! Version {modVersion}");
         }
-        public void doesThisTMPFontExist (TMP_FontAsset font)
+        public static TMP_FontAsset GetTMPFont(AssetBundle asset, string fontName)
         {
+            TMP_FontAsset font = asset.LoadAsset<TMP_FontAsset>(fontName);
             if (font != null)
-                Debug.Log(logPrefix + $"{font.name} успішно завантажено");
+                Debug.Log(logPrefix + $"{fontName} успішно завантажено");
             else
-                Debug.LogError(logPrefix + $"Не вдалось завантажити {font.name}");
+                Debug.LogError(logPrefix + $"Не вдалось завантажити {fontName}");
+            return font;
         }
         public void StartUpdateAfterDelayRoutine()
         {
