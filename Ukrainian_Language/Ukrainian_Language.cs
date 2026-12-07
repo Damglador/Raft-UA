@@ -86,9 +86,9 @@ namespace UkrainianLanguage
         {
             yield return new WaitForSeconds(0.1f);
             var upd = 0;
-            foreach (var t in Resources.FindObjectsOfTypeAll<Text>())
+            foreach (var text in Resources.FindObjectsOfTypeAll<Text>())
             {
-                if (Main.UpdateFont(t))
+                if (UpdateFont(text))
                 {
                     upd++;
                 }
@@ -237,7 +237,7 @@ namespace UkrainianLanguage
     {
         static void Postfix (Block __instance)
         {
-            if (__instance is Storage_Small) 
+            if (__instance is Storage_Small)
                 Main.Instance.StartUpdateAfterDelayRoutine();
         }
     }
