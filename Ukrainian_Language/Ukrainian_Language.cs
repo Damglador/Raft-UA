@@ -125,11 +125,6 @@ namespace UkrainianLanguage
             else
                 Patch_UpdateLanguage.Postfix();
         }
-        [ConsoleCommand(name: "Я_хочу_пітси", docs: "А ти?")]
-        public static void Я_хочу_пітси()
-        {
-            Debug.Log("Обійдешся");
-        }
         [ConsoleCommand(name: "UpdateTranslationFile", docs: "Download latest version of translation from GitHub repository")]
         public static void UpdateTranslationFile()
         {
