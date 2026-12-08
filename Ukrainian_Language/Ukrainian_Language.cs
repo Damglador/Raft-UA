@@ -15,9 +15,9 @@ namespace UkrainianLanguage
 {
     public class Main : Mod
     {
-        public static string dataFolder = HLib.path_modsFolder + "\\ModData\\Ukrainian Language\\";
-        public static string lastLanguageFile = dataFolder + "\\Last Language Used.txt";
-        public static string translationFile = dataFolder + "\\Loc.csv";
+        public static string dataFolder = HLib.path_modsFolder + "/ModData/Ukrainian Language/";
+        public static string lastLanguageFile = dataFolder + "/Last Language Used.txt";
+        public static string translationFile = dataFolder + "/Loc.csv";
         AssetBundle asset;
         Harmony harmony;
         public static TMP_FontAsset TTMakrsRoughCyrillic_TMP;
