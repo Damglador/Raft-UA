@@ -114,7 +114,8 @@ namespace UkrainianLanguage
                 {
                     Debug.Log($"Попередня мова: {last}. Поточна мова: {LocalizationManager.CurrentLanguage}.\nПоточна мова відповідає попередній");
                     StartUpdateAfterDelayRoutine();
-                } else
+                }
+                else
                 {
                     LocalizationManager.CurrentLanguage = last;
                     LocalizationManager.LocalizeAll(true);
@@ -186,7 +187,7 @@ namespace UkrainianLanguage
         {
             if (LocalizationManager.CurrentLanguage != "Українська")
                 return;
-            if (newFont.name == "tt_marks_rough_bold SDF" )
+            if (newFont.name == "tt_marks_rough_bold SDF")
                 newFont = Main.TTMakrsRoughCyrillic_TMP;
         }
     }
@@ -226,7 +227,7 @@ namespace UkrainianLanguage
     [HarmonyPatch(typeof(Block), "OnFinishedPlacement")]
     class Patch_Block
     {
-        static void Postfix (Block __instance)
+        static void Postfix(Block __instance)
         {
             if (__instance is Storage_Small)
                 Main.Instance.StartUpdateAfterDelayRoutine();
