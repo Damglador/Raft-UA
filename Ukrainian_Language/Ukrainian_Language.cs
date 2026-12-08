@@ -48,7 +48,7 @@ namespace UkrainianLanguage
             UbuntuBoldCyrillic_TMP = GetTMPFont(asset, "Ubuntu-Bold Cyrillic SDF");
             ChineseRocksCyrillic = asset.LoadAsset<Font>("ChineseRocks-Cyrillic");
             if (ChineseRocksCyrillic != null)
-                Log("ChineseRocksCyrillic успішно завантажено");
+                Debug.Log("ChineseRocksCyrillic успішно завантажено");
             else
                 Debug.LogError(logPrefix + "Не вдалось завантажити ChineseRocksCyrillic");
             //================================================================================
@@ -59,14 +59,14 @@ namespace UkrainianLanguage
             {
                 Debug.LogWarning(logPrefix + "Data folder cant be found");
                 Directory.CreateDirectory(dataFolder);
-                Log("Data folder created");
+                Debug.Log("Data folder created");
             }
             Debug.Log(LocalizationManager.Sources[0].Import_CSV(null, Encoding.UTF8.GetString(GetEmbeddedFileBytes("Loc.csv")), eSpreadsheetUpdateMode.Merge, ';'));
             LocalizationManager.LocalizeAll(true);
             RestoreLanguage();
             foreach (var t in Resources.FindObjectsOfTypeAll<TMP_Text>())
                 Patch_TMP_Awake.Postfix(t);
-            Log($"Mod loaded! Version {modVersion}");
+            Debug.Log($"Mod loaded! Version {modVersion}");
         }
         public static TMP_FontAsset GetTMPFont(AssetBundle asset, string fontName)
         {
@@ -109,29 +109,20 @@ namespace UkrainianLanguage
             if (File.Exists(lastLanguageFile))
             {
                 var last = File.ReadAllText(lastLanguageFile, Encoding.UTF8);
-                Log("Мова попереднього сеансу: " + last);
+                Debug.Log("Мова попереднього сеансу: " + last);
                 if (last == LocalizationManager.CurrentLanguage)
                 {
-                    Log($"Попередня мова: {last}. Поточна мова: {LocalizationManager.CurrentLanguage}.\nПоточна мова відповідає попередній");
+                    Debug.Log($"Попередня мова: {last}. Поточна мова: {LocalizationManager.CurrentLanguage}.\nПоточна мова відповідає попередній");
                     StartUpdateAfterDelayRoutine();
                 } else
                 {
                     LocalizationManager.CurrentLanguage = last;
                     LocalizationManager.LocalizeAll(true);
-                    Log("Мова змінена на: " + LocalizationManager.CurrentLanguage);
+                    Debug.Log("Мова змінена на: " + LocalizationManager.CurrentLanguage);
                 }
             }
             else
                 Patch_UpdateLanguage.Postfix();
-        }
-        public static class Logger
-        {
-            private static string logFilePath = dataFolder + "\\" + "Log.txt";
-            public static void Log(string message)
-            {
-                string logMessage = $"{DateTime.Now}: {message}";
-                File.AppendAllText(logFilePath, logMessage + Environment.NewLine);
-            }
         }
         [ConsoleCommand(name: "Я_хочу_пітси", docs: "А ти?")]
         public static void Я_хочу_пітси()
